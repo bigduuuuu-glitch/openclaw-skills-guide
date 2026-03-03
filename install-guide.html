@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw 安装向导 | 从零开始搭建你的 AI 助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.6);
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --accent: #e94560;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --text: #f1f5f9;
+            --text-light: #94a3b8;
+            --border: rgba(148, 163, 184, 0.2);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #1e293b 100%);
+            min-height: 100vh;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            background: linear-gradient(180deg, rgba(233, 69, 96, 0.1) 0%, transparent 100%);
+        }
+        
+        .header::before {
+            content: '🐾';
+            font-size: 60px;
+            display: block;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa, #e94560);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            color: var(--text-light);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .search-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .search-box h2 {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: var(--text-light);
+        }
+        
+        .tab:hover {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-color: transparent;
+            color: white;
+        }
+        
+        .content {
+            display: none;
+        }
+        
+        .content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .step {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .step-num {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        pre {
+            background: #0d1117;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            overflow-x: auto;
+            margin: 12px 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        pre code {
+            color: #7ee787;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        code {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--primary-light);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .info-box, .warning-box, .success-box {
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+        
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--warning);
+        }
+        
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success);
+        }
+        
+        ul, ol {
+            padding-left: 1.5rem;
+            margin: 10px 0;
+        }
+        
+        li {
+            margin: 8px 0;
+            color: var(--text-light);
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .faq-item {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover {
+            border-color: var(--primary);
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.open .faq-question::after {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+        }
+        
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .tab { padding: 10px 16px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>OpenClaw 安装向导</h1>
+        <p>从零开始，快速搭建你的本地 AI 助手</p>
+    </div>
+    
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="mac">🍎 Mac</div>
+            <div class="tab" data-tab="windows">🪟 Windows</div>
+            <div class="tab" data-tab="linux">🐧 Linux</div>
+            <div class="tab" data-tab="config">⚙️ 配置向导</div>
+            <div class="tab" data-tab="faq">❓ 常见问题</div>
+        </div>
+        
+        <!-- Mac -->
+        <div class="content active" id="mac">
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>安装 Homebrew</h3>
+                </div>
+                <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
+                <div class="info-box">
+                    <strong>💡 提示</strong>
+                    <p>安装过程中可能需要输入 Mac 登录密码，输入时不显示字符是正常的。</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>安装 Node.js</h3>
+                </div>
+                <pre><code>brew install node</code></pre>
+                <p>验证安装：</p>
+                <pre><code>node --version
+npm --version</code></pre>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>安装 OpenClaw</h3>
+                </div>
+                <pre><code>curl -fsSL https://openclaw.ai/install.sh | bash</code></pre>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">4</span>
+                    <h3>启动配置向导</h3>
+                </div>
+                <pre><code>openclaw onboard --install-daemon</code></pre>
+                <div class="success-box">
+                    <strong>✅ 配置成功后会显示</strong>
+                    <ul>
+                        <li>✓ Gateway started on http://127.0.0.1:18789</li>
+                        <li>✓ Telegram channel connected</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Windows -->
+        <div class="content" id="windows">
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>安装 WSL2</h3>
+                </div>
+                <div class="warning-box">
+                    <strong>⚠️ 系统要求</strong>
+                    <p>需要 Windows 10 21H2 或 Windows 11</p>
+                </div>
+                <pre><code>wsl --install -d Ubuntu-22.04</code></pre>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>安装 Node.js</h3>
+                </div>
+                <pre><code>curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt-get install -y nodejs</code></pre>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>安装 OpenClaw</h3>
+                </div>
+                <pre><code>curl -fsSL https://openclaw.ai/install.sh | bash</code></pre>
+            </div>
+        </div>
+        
+        <!-- Linux -->
+        <div class="content" id="linux">
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>安装 Node.js 22</h3>
+                </div>
+                <pre><code>curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt-get install -y nodejs</code></pre>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>安装 OpenClaw</h3>
+                </div>
+                <pre><code>curl -fsSL https://openclaw.ai/install.sh | bash</code></pre>
+            </div>
+        </div>
+        
+        <!-- Config -->
+        <div class="content" id="config">
+            <h2 class="section-title">配置向导</h2>
+            
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>选择 AI 模型</h3>
+                </div>
+                <ul>
+                    <li><strong>OpenAI (GPT-4)</strong> - 有官方账号选这个</li>
+                    <li><strong>Anthropic (Claude)</strong> - 有官方账号选这个</li>
+                    <li><strong>阿里云百炼 (Qwen)</strong> - 国内稳定，推荐</li>
+                    <li><strong>Skip / 手动配置</strong> - 用第三方 API 选这个</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>创建 Telegram Bot</h3>
+                </div>
+                <ol>
+                    <li>搜索 <code>@BotFather</code> 并点击开始</li>
+                    <li>发送 <code>/newbot</code></li>
+                    <li>输入 Bot 显示名称</li>
+                    <li>输入用户名（必须以 <code>_bot</code> 结尾）</li>
+                    <li><strong>复制返回的 Token</strong></li>
+                </ol>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>配置网络代理</h3>
+                </div>
+                <pre><code># 编辑 ~/.zshrc
+export http_proxy=http://127.0.0.1:7890
+export https_proxy=http://127.0.0.1:7890
+
+source ~/.zshrc</code></pre>
+            </div>
+        </div>
+        
+        <!-- FAQ -->
+        <div class="content" id="faq">
+            <h2 class="section-title">常见问题</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">Bot 不回消息怎么办？</div>
+                <div class="faq-answer">
+                    <pre><code>openclaw status
+openclaw logs --tail 50
+curl -I https://api.telegram.org</code></pre>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">端口被占用怎么办？</div>
+                <div class="faq-answer">
+                    <pre><code>lsof -i :18789
+kill -9 &lt;PID&gt;
+openclaw restart</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>OpenClaw 安装向导 · 基于官方文档整理</p>
+    </footer>
+    
+    <script>
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+        
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>
