@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw 精选技能包 - 安装指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 0;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '🦞';
+            font-size: 80px;
+            display: block;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #e94560, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            color: #a0a0a0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #e94560;
+        }
+        
+        .stat-label {
+            color: #888;
+            font-size: 0.9em;
+        }
+        
+        /* Quick Start */
+        .quick-start {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(255, 107, 107, 0.1));
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+        
+        .quick-start h2 {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .install-method {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 4px solid #e94560;
+        }
+        
+        .install-method h3 {
+            color: #e94560;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .code-block {
+            background: #0d1117;
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            color: #7ee787;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(233, 69, 96, 0.5);
+        }
+        
+        /* Security Notice */
+        .security-notice {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 152, 0, 0.1));
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .security-notice h2 {
+            color: #ffc107;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .security-list {
+            list-style: none;
+        }
+        
+        .security-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .security-list li::before {
+            content: '⚠️';
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Skill Categories */
+        .categories {
+            margin: 50px 0;
+        }
+        
+        .section-title {
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .category-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-color-light));
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .category-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .category-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        
+        .category-card p {
+            color: #888;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .skill-name {
+            font-family: 'Fira Code', monospace;
+            background: rgba(255,255,255,0.1);
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .skill-name:hover {
+            background: rgba(233, 69, 96, 0.3);
+        }
+        
+        .skill-desc {
+            color: #aaa;
+            font-size: 0.9em;
+        }
+        
+        /* Bundle Section */
+        .bundles {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1));
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+        
+        .bundles h2 {
+            text-align: center;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+        }
+        
+        .bundle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .bundle-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .bundle-card h4 {
+            color: #4caf50;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .bundle-card code {
+            background: rgba(0,0,0,0.5);
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: block;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85em;
+            color: #7ee787;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .bundle-card code:hover {
+            background: rgba(76, 175, 80, 0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 50px 0 30px;
+            color: #666;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 50px;
+        }
+        
+        .footer a {
+            color: #e94560;
+            text-decoration: none;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #4caf50;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        /* Category colors */
+        .cat-content { --accent-color: #e94560; --accent-color-light: #ff6b6b; }
+        .cat-dev { --accent-color: #3498db; --accent-color-light: #5dade2; }
+        .cat-ai { --accent-color: #9b59b6; --accent-color-light: #bb8fce; }
+        .cat-social { --accent-color: #1da1f2; --accent-color-light: #5dade2; }
+        .cat-research { --accent-color: #f39c12; --accent-color-light: #f5b041; }
+        .cat-productivity { --accent-color: #27ae60; --accent-color-light: #58d68d; }
+        .cat-media { --accent-color: #e74c3c; --accent-color-light: #ec7063; }
+        .cat-notes { --accent-color: #16a085; --accent-color-light: #48c9b0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>OpenClaw 精选技能包</h1>
+            <p>精选自 5,490+ 社区技能，安全筛选，即装即用</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">60+</div>
+                    <div class="stat-label">精选技能</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">分类</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">推荐套装</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">安装方式</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Start -->
+        <section class="quick-start">
+            <h2>🚀 快速开始</h2>
+            
+            <div class="install-method">
+                <h3>方式 1：一键安装脚本（推荐）</h3>
+                <p>下载并运行安装脚本，选择套装自动安装</p>
+                <div class="code-block">
+                    <code>curl -fsSL https://raw.githubusercontent.com/yourusername/openclaw-skills-bundle/main/install-openclaw-skills.sh | bash</code>
+                    <button class="copy-btn" onclick="copyToClipboard(this)">复制</button>
+                </div>
+            </div>
+            
+            <div class="install-method">
+                <h3>方式 2：ClawHub CLI</h3>
+                <p>使用官方 CLI 安装单个技能</p>
+                <div class="code-block">
+                    <code>npx clawhub@latest install xhs-content-creator</code>
+                    <button class="copy-btn" onclick="copyToClipboard(this)">复制</button>
+                </div>
+            </div>
+            
+            <div class="install-method">
+                <h3>方式 3：直接粘贴链接</h3>
+                <p>将技能 GitHub 链接发给 OpenClaw，自动安装</p>
+                <div class="code-block">
+                    <code>https://github.com/openclaw/skills/tree/main/skills/author/skill-name</code>
+                    <button class="copy-btn" onclick="copyToClipboard(this)">复制</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Notice -->
+        <section class="security-notice">
+            <h2>⚠️ 安全提示</h2>
+            <ul class="security-list">
+                <li><strong>安装前检查</strong>：查看技能的 VirusTotal 安全报告</li>
+                <li><strong>审查源码</strong>：使用前检查 SKILL.md 和脚本内容</li>
+                <li><strong>敏感操作</strong>：涉及资金、密码的技能请格外谨慎</li>
+                <li><strong>参考指南</strong>：<a href="https://github.com/slowmist/openclaw-security-practice-guide" target="_blank">OpenClaw 极简安全实践指南</a> by 慢雾安全团队</li>
+            </ul>
+        </section>
+
+        <!-- Recommended Bundles -->
+        <section class="bundles">
+            <h2>💡 推荐套装</h2>
+            <div class="bundle-grid">
+                <div class="bundle-card">
+                    <h4>🎨 内容创作者</h4>
+                    <p>小红书、公众号、截图、GIF、视频工具</p>
+                    <code onclick="copyToClipboard(this)">./install-openclaw-skills.sh content-creator</code>
+                </div>
+                <div class="bundle-card">
+                    <h4>💻 开发者效率</h4>
+                    <p>GitHub、Obsidian、开发工具、PDF编辑</p>
+                    <code onclick="copyToClipboard(this)">./install-openclaw-skills.sh developer</code>
+                </div>
+                <div class="bundle-card">
+                    <h4>📱 社交媒体</h4>
+                    <p>X(Twitter)、小红书、公众号、多平台发布</p>
+                    <code onclick="copyToClipboard(this)">./install-openclaw-skills.sh social</code>
+                </div>
+                <div class="bundle-card">
+                    <h4>🔬 研究者</h4>
+                    <p>学术搜索、浏览器自动化、知识管理</p>
+                    <code onclick="copyToClipboard(this)">./install-openclaw-skills.sh researcher</code>
+                </div>
+                <div class="bundle-card">
+                    <h4>📋 日常效率</h4>
+                    <p>笔记、提醒、日历、天气、每日简报</p>
+                    <code onclick="copyToClipboard(this)">./install-openclaw-skills.sh productivity</code>
+                </div>
+                <div class="bundle-card">
+                    <h4>🤖 AI 增强</h4>
+                    <p>模型管理、推理优化、记忆增强</p>
+                    <code onclick="copyToClipboard(this)">./install-openclaw-skills.sh ai</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skill Categories -->
+        <section class="categories">
+            <h2 class="section-title">📦 技能分类</h2>
+            
+            <div class="category-grid">
+                <!-- Content Creator -->
+                <div class="category-card cat-content">
+                    <div class="category-icon">🎨</div>
+                    <h3>内容创作</h3>
+                    <p>新媒体内容生成与素材工具</p>
+                    <ul class="skill-list">
+                        <li><span class="skill-name" onclick="copyText('xhs-content-creator')">xhs-content-creator</span><span class="skill-desc">小红书内容生成</span></li>
+                        <li><span class="skill-name" onclick="copyText('md2wechat-publisher')">md2wechat-publisher</span><span class="skill-desc">公众号自动发布</span></li>
+                        <li><span class="skill-name" onclick="copyText('screenshot')">screenshot</span><span class="skill-desc">截图工具</span></li>
+                        <li><span class="skill-name" onclick="copyText('gifgrep')">gifgrep</span><span class="skill-desc">GIF 搜索</span></li>
+                        <li><span class="skill-name" onclick="copyText('video-frames')">video-frames</span><span class="skill-desc">视频帧提取</span></li>
+                        <li><span class="skill-name" onclick="copyText('3d-model-generation')">3d-model-generation</span><span class="skill-desc">3D模型生成</span></li>
+                    </ul>
+                </div>
+
+                <!-- Developer -->
+                <div class="category-card cat-dev">
+                    <div class="category-icon">💻</div>
+                    <h3>开发效率</h3>
+                    <p>代码管理、开发工具、PDF处理</p>
+                    <ul class="skill-list">
+                        <li><span class="skill-name" onclick="copyText('github')">github</span><span class="skill-desc">GitHub 操作</span></li>
+                        <li><span class="skill-name" onclick="copyText('gh-issues')">gh-issues</span><span class="skill-desc">Issues 自动修复</span></li>
+                        <li><span class="skill-name" onclick="copyText('skill-creator')">skill-creator</span><span class="skill-desc">创建技能</span></li>
+                        <li><span class="skill-name" onclick="copyText('nano-pdf')">nano-pdf</span><span class="skill-desc">PDF 编辑</span></li>
+                        <li><span class="skill-name" onclick="copyText('subagent-dev')">subagent-dev</span><span class="skill-desc">子代理开发</span></li>
+                        <li><span class="skill-name" onclick="copyText('qa-testing-bots')">qa-testing-bots</span><span class="skill-desc">QA 测试机器人</span></li>
+                    </ul>
+                </div>
+
+                <!-- AI -->
+                <div class="category-card cat-ai">
+                    <div class="category-icon">🤖</div>
+                    <h3>AI 增强</h3>
+                    <p>模型管理、推理优化、多 LLM 支持</p>
+                    <ul class="skill-list">
+                        <li><span class="skill-name" onclick="copyText('model-manager')">model-manager</span><span class="skill-desc">API 成本优化</span></li>
+                        <li><span class="skill-name" onclick="copyText('adaptive-reasoning')">adaptive-reasoning</span><span class="skill-desc">自动推理调整</span></li>
+                        <li><span class="skill-name" onclick="copyText('call-claude-sonnet-4-agent')">call-claude-sonnet-4-agent</span><span class="skill-desc">调用 Claude</span></li>
+                        <li><span class="skill-name" onclick="copyText('call-deepseek-v3-llm')">call-deepseek-v3-llm</span><span class="skill-desc">调用 DeepSeek</span></li>
+                        <li><span class="skill-name" onclick="copyText('call-gemini-2-5-pro-llm')">call-gemini-2-5-pro-llm</span><span class="skill-desc">调用 Gemini</span></li>
+                        <li><span class="skill-name" onclick="copyText('neural-memory')">neural-memory</span><span class="skill-desc">联想记忆</span></li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div class="category-card cat-social">
+                    <div class="category-icon">📱</div>
+                    <h3>社交媒体</h3>
+                    <p>X、小红书、多平台内容发布</p>
+                    <ul class="skill-list">
+                        <li><span class="skill-name" onclick="copyText('xurl')">xurl</span><span class="skill-desc">X(Twitter) API</span></li>
+                        <li><span class="skill-name" onclick="copyText('x-research-skill')">x-research-skill</span><span class="skill-desc">X 研究工具</span></li>
+                        <li><span class="skill-name" onclick="copyText('adaptlypost')">adaptlypost</span><span class="skill-desc">多平台发布</span></li>
+                        <li><span class="skill-name" onclick="copyText('postfast')">postfast</span><span class="skill-desc">社交发布</span></li>
+                        <li><span class="skill-name" onclick="copyText('social-media-manager')">social-media-manager</span><span class="skill-desc">社媒管理</span></li>
+                    </ul>
+                </div>
+
+                <!-- Research -->
+                <div class="category-card cat-research">
+                    <div class="category-icon">🔬</div>
+                    <h3>搜索研究</h3>
+                    <p>学术搜索、浏览器自动化、网页抓取</p>
+                    <ul class="skill-list">
+                        <li><span class="skill-name" onclick="copyText('academic-research')">academic-research</span><span class="skill-desc">学术搜索</span></li>
+                        <li><span class="skill-name" onclick="copyText('arxiv-search-collector')">arxiv-search-collector</span><span class="skill-desc">arXiv 检索</span></li>
+                        <li><span class="skill-name" onclick="copyText('scrape')">scrape</span><span class="skill-desc">网页抓取</span></li>
+                        <li><span class="skill-name" onclick="copyText('browser-use')">browser-use</span><span class="skill-desc">浏览器自动化</span></li>
+                        <li><span class="skill-name" onclick="copyText('ai-news-oracle')">ai-news-oracle</span><span class="skill-desc">AI 新闻简报</span></li>
+                    </ul>
+                </div>
+
+                <!-- Productivity -->
+                <div class="category-card cat-productivity">
+                    <div class="category-icon">📋</div>
+                    <h3>日常效率</h3>
+                    <p>任务管理、日程、天气、简报</p>
+                    <ul class="skill-list">
+                        <li><span class="skill-name" onclick="copyText('todoist')">todoist</span><span class="skill-desc">任务管理</span></li>
+                        <li><span class="skill-name" onclick="copyText('calendar')">calendar</span><span class="skill-desc">日历管理</span></li>
+                        <li><span class="skill-name" onclick="copyText('weather')">weather</span><span class="skill-desc">天气查询</span></li>
+                        <li><span class="skill-name" onclick="copyText('briefing')">briefing</span><span class="skill-desc">每日简报</span></li>
+                        <li><span class="skill-name" onclick="copyText('adhd-daily-planner')">adhd-daily-planner</span><span class="skill-desc">ADHD 规划</span></li>
+                    </ul>
+                </div>
+
+                <!-- Media -->
+                <div class="category-card cat-media">
+                    <div class="category-icon">🎬</div>
+                    <h3>媒体处理</h3>
+                    <p>视频、音频、TTS、转录</p>
+                    <ul class="skill-list">
+                        <li><span class="skill-name" onclick="copyText('video-frames')">video-frames</span><span class="skill-desc">视频帧提取</span></li>
+                        <li><span class="skill-name" onclick="copyText('openai-whisper')">openai-whisper</span><span class="skill-desc">本地语音转文字</span></li>
+                        <li><span class="skill-name" onclick="copyText('3d-model-generation')">3d-model-generation</span><span class="skill-desc">3D 模型生成</span></li>
+                        <li><span class="skill-name" onclick="copyText('app-store-screenshot-generation')">app-store-screenshot-generation</span><span class="skill-desc">App 截图生成</span></li>
+                    </ul>
+                </div>
+
+                <!-- Notes -->
+                <div class="category-card cat-notes">
+                    <div class="category-icon">📝</div>
+                    <h3>笔记知识</h3>
+                    <p>笔记应用、知识库、记忆管理</p>
+                    <ul class="skill-list">
+                        <li><span class="skill-name" onclick="copyText('obsidian-skills')">obsidian-skills</span><span class="skill-desc">Obsidian 集成</span></li>
+                        <li><span class="skill-name" onclick="copyText('apple-notes')">apple-notes</span><span class="skill-desc">Apple Notes</span></li>
+                        <li><span class="skill-name" onclick="copyText('capacities')">capacities</span><span class="skill-desc">Capacities 笔记</span></li>
+                        <li><span class="skill-name" onclick="copyText('2nd-brain')">2nd-brain</span><span class="skill-desc">第二大脑</span></li>
+                        <li><span class="skill-name" onclick="copyText('apple-reminders')">apple-reminders</span><span class="skill-desc">Apple 提醒</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>📚 数据来源：@咖啡肚</p>
+            <p>🦞 联系方式：CafeDu__</p>
+            <p style="margin-top: 20px;">整理日期：2026-03-03</p>
+        </footer>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">已复制到剪贴板！</div>
+
+    <script>
+        function copyToClipboard(element) {
+            const code = element.parentElement.querySelector('code');
+            const text = code ? code.textContent : element.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('已复制到剪贴板！');
+            });
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`已复制: ${text}`);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
